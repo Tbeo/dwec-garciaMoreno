@@ -31,10 +31,20 @@ function mostrarError(campo, mensaje) {
 }
 
 function quitarError(campo) {
-  // TODO: lo contrario de mostrarError(): quita "is-invalid" al campo, vacía su .invalid-feedback
-  //       y quítale "d-block".
-  //       Ojo con los radio: el error es de todo el grupo. Si campo.type es "radio", quita "is-invalid"
-  //       a todos los de su grupo: form.querySelectorAll(`[name="${campo.name}"]`).
+  // En los radio el error es de todo el grupo: quitamos el borde rojo a los tres
+  if (campo.type === "radio") {
+    const grupo = form.querySelectorAll(`[name="${campo.name}"]`);
+    grupo.forEach((radio) => {
+      radio.classList.remove("is-invalid");
+    });
+  } else {
+    campo.classList.remove("is-invalid");
+  }
+
+  // Vaciamos el aviso y lo volvemos a ocultar
+  const aviso = campo.closest(".mb-3").querySelector(".invalid-feedback");
+  aviso.textContent = "";
+  aviso.classList.remove("d-block");
 }
 
 
@@ -44,17 +54,37 @@ function quitarError(campo) {
 
 // El texto de cada campo obligatorio cuando está vacío. La clave es el name (o el id, si no tiene name)
 const OBLIGATORIOS = {
-  nombre: "Escribe tu nombre y apellidos."
-  // TODO: email, email2, nacimiento, modalidad, taller y condiciones
+  nombre: "Escribe tu nombre y apellidos.",
+  email: "Escribe tu correo electrónico.",
+  email2: "Repite tu correo electrónico.",
+  nacimiento: "Indica tu fecha de nacimiento.",
+  modalidad: "Elige una modalidad.",
+  taller: "Elige un taller para la tarde.",
+  condiciones: "Tienes que aceptar las condiciones."
 };
 
 function mensajeDe(campo) {
-  // TODO: mira campo.validity y devuelve el texto que toque:
-  //       · valueMissing → OBLIGATORIOS[campo.name || campo.id]
-  //       · typeMismatch → el de un correo mal escrito
-  //       · tooShort → «Escribe al menos N caracteres.» (campo.minLength)
-  //       · patternMismatch, rangeUnderflow o rangeOverflow → campo.title
-  //       · customError → campo.validationMessage (el de setCustomValidity)
+  // Vacío y obligatorio: el texto del objeto obligatorios
+  if (campo.validity.valueMissing) {
+    return OBLIGATORIOS[campo.name || campo.id];
+  }
+  // No tiene forma de correo
+  if (campo.validity.typeMismatch) {
+    return "Escribe un correo válido, por ejemplo nombre@dominio.es.";
+  }
+  // es ms corto que minlength
+  if (campo.validity.tooShort) {
+    return `Escribe al menos ${campo.minLength} caracteres.`;
+  }
+  // No cumple el pattern, o se sale del min / max: el title del campo
+  if (campo.validity.patternMismatch || campo.validity.rangeUnderflow || campo.validity.rangeOverflow) {
+    return campo.title;
+  }
+  if (campo.validity.customError) {
+    return campo.validationMessage;
+  }
+  // Por si aparece un caso que no he previsto
+  return "Revisa este campo.";
 }
 
 
