@@ -18,6 +18,7 @@
 ### a) La página recién cargada
 
 <img src="capturas/a-pagina.png" alt="El formulario vacío con mi nombre en la navbar" width="600">
+<img src="capturas/a2-pagina.png" alt="El formulario vacío con mi nombre en la navbar" width="600">
 
 [Tu nombre y el formulario completo, con sus dos fieldset.]
 
