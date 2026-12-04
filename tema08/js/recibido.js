@@ -14,7 +14,47 @@ console.log("Ha llegado:", location.search);
 const parametros = new URLSearchParams(location.search);
 console.log("nombre =", parametros.get("nombre"));
 
-// TODO: escribe location.search en #consulta (o «(nada)» si está vacío).
-// TODO: recorre los parámetros con for (const [campo, valor] of parametros) y añade a #datos una fila <tr>
-//       por par: un <th> con el campo y un <td> con el valor (textContent: son datos de fuera, nada de innerHTML).
-// TODO: si no ha llegado ningún dato, muestra un aviso en la página.
+// Los tres elementos de la página que vamos a rellenar
+const consulta = document.querySelector("#consulta");
+const datos = document.querySelector("#datos");
+const aviso = document.querySelector("#aviso");
+
+// 1. La consulta tal cual llega, o «(nada)» si la URL no trae ?
+if (location.search === "") {
+  consulta.textContent = "(nada)";
+} else {
+  consulta.textContent = location.search;
+}
+console.log("Consulta escrita en #consulta");
+
+// 2. Una fila por cada par nombre → valor
+let cuantos = 0;
+
+for (const [campo, valor] of parametros) {
+  const fila = document.createElement("tr");
+
+  const celdaCampo = document.createElement("th");
+  celdaCampo.textContent = campo;
+
+  const celdaValor = document.createElement("td");
+  if (valor === "") {
+    celdaValor.textContent = "(vacío)";
+  } else {
+    celdaValor.textContent = valor;
+  }
+
+  fila.appendChild(celdaCampo);
+  fila.appendChild(celdaValor);
+  datos.appendChild(fila);
+
+  cuantos++;
+  console.log("Fila añadida:", campo, "=", valor);
+}
+
+// 3. Si no ha llegado ningún dato, enseñamos el aviso
+if (cuantos === 0) {
+  aviso.classList.remove("d-none");
+  console.log("No ha llegado ningún dato: aviso visible");
+} else {
+  console.log("Datos recibidos:", cuantos);
+}

@@ -31,10 +31,30 @@
   <main class="container mb-5">
     <section class="card shadow-sm">
       <div class="card-body">
-        <!-- TODO (ejercicio 3):
-             · un párrafo #consulta donde se verá la parte de la URL que empieza por ?
-             · una tabla de Bootstrap con dos columnas, «Campo (name)» y «Valor», y el <tbody id="datos"> vacío
-             · un enlace «Volver al formulario» a index.html -->
+        <h2 class="h5">La consulta</h2>
+        <p class="mb-1">Lo que va en la URL a partir del <code>?</code>:</p>
+        <p id="consulta" class="font-monospace bg-body-tertiary p-2 rounded text-break"></p>
+
+        <!-- Aviso oculto: el JavaScript lo enseña si no llega ningún dato -->
+        <div id="aviso" class="alert alert-warning d-none">
+          <i class="bi bi-exclamation-triangle"></i>
+          No ha llegado ningún dato. Rellena el formulario y envíalo.
+        </div>
+
+        <h2 class="h5 mt-4">Los datos</h2>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th scope="col">Campo (name)</th>
+              <th scope="col">Valor</th>
+            </tr>
+          </thead>
+          <tbody id="datos"></tbody>
+        </table>
+
+        <a href="index.html" class="btn btn-outline-primary">
+          <i class="bi bi-arrow-left"></i> Volver al formulario
+        </a>
       </div>
     </section>
   </main>
