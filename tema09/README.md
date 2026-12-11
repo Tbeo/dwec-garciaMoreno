@@ -28,6 +28,8 @@
 
 [El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
 Pues porque .onclick solo es capaz de guardar una propiedad, mientras que con addEventListener se añade un manejador a una lista, al crear varios, se añaden varios, es decir, va sumando.
+Pues que e.key dice que carácter es el que sale, por ejemplo a o A mientras que e.code indica qué tecla es la que se ha pulsado, en este ejemplo, la tecla a.
+Pues e.preventDefault() cancela lo que el navegador iba a hacer por su cuenta, en este caso prevé que se trata de un carácter o una cifra y no se escribe en ese caso.
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
