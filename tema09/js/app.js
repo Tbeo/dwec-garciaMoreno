@@ -49,7 +49,6 @@ btnPropiedad.onclick = () => {
   anotar1("segundo manejador", "este es el texto del segundo");
 }
 
-// TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
 const btnListener = document.querySelector("#btnListener");
 btnListener.addEventListener("click", () => {
   anotar1("Utilizando addEventListener", "este es el texto del primero");
@@ -59,20 +58,19 @@ btnListener.addEventListener("click", () => {
   anotar1("Utilizando addEventListener en el segundo", "este es el texto del segundo");
 });
 
-// TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
-//       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
-//       ¿Por qué e.currentTarget y no e.target? Pulsa justo en el icono y mira los dos en la consola.
-const btnUnaVez = document.querySelector("#btnUnaVez");
-btnUnaVez.addEventListener("")
-
+btnUnaVez.addEventListener(
+  "click",                 // 1.º: el evento que escuchamos
+  (e) => {                 // 2.º: la función manejadora (lo que se ejecuta al pulsar)
+    anotar1("once: true", "solo responde al primer clic");
+    e.currentTarget.textContent = "Ya no responde";
+  },
+  { once: true }           // 3.º: opciones del manejador
+);
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
-
-// TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
-
 
 // ============================================================
 // Ejercicio 2 · Teclado
@@ -88,9 +86,6 @@ function marcar(etiqueta, pulsada) {
   etiqueta.classList.toggle("text-bg-light", !pulsada);
 }
 
-// TODO: keydown en #teclas: escribe e.key en #tecla y e.code en #codigo, y marca #mayus, #ctrl y #alt con
-//       marcar() según e.shiftKey, e.ctrlKey y e.altKey. Rastro en la consola con los dos valores.
-
 const mayus = document.querySelector("#mayus");
 const ctrl = document.querySelector("#ctrl");
 const alt = document.querySelector("#alt");
@@ -104,11 +99,6 @@ teclas.addEventListener("keydown", (e) => {
   marcar(alt, e.altKey);
   console.log(`Ejercicio 2 · e.key: ${e.key} · e.code: ${e.code}`);
 });
-
-// TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
-//       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
-//       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
-//       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
 
 const soloCifras = document.querySelector("#soloCifras");
 const aviso2 = document.querySelector("#aviso2");
@@ -125,10 +115,6 @@ soloCifras.addEventListener("keydown", (e) => {
     aviso2.textContent = "";
   }
 });
-
-
-// TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
-//       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
 
 // Atajo para toda la página: Esc limpia los registros y la casilla de teclas
 document.addEventListener("keydown", (e) => {
@@ -176,6 +162,27 @@ function anotar3(e, fase) {
 //         e.stopPropagation(). Para que se vea, añade « → stopPropagation()» a la última línea:
 //         registro3.lastElementChild.append(" → stopPropagation()").
 
+// Las tres cajas, cada una con un manejador en la captura y otro en el burbujeo
+const cajas = document.querySelectorAll("#exterior, #medio, #interior");
+
+cajas.forEach((caja) => {
+  // Captura: true como tercer parámetro
+  caja.addEventListener("click", (e) => {
+    anotar3(e, "captura");
+  }, true);
+
+  // Burbujeo: sin tercer parámetro (es lo normal)
+  caja.addEventListener("click", (e) => {
+    anotar3(e, "burbujeo");
+  });
+});
+
+// Captura: solo anota si el interruptor «Escuchar también en la captura» está activado
+caja.addEventListener("click", (e) => {
+  if (verCaptura.checked) {
+    anotar3(e, "captura");
+  }
+}, true);
 
 // ============================================================
 // Ejercicio 4 · Delegación: un solo manejador para toda la lista
