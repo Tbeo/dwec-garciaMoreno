@@ -2,31 +2,21 @@
 
 **Autor:** Jorge García Moreno · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 9.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema09`.
-> 2. `index.html` ya está maquetado: una card por ejercicio. No cambies los `id` ni el `onclick` del primer botón.
-> 3. `js/app.js` trae hechas las funciones que pintan (`anotar1()`, `anotar3()`, `actualizarTotal()`…), `guardarCookie()` y la expresión del DNI como modelo. El resto, con `TODO`.
-> 4. Los eventos, con `addEventListener`. Flechas en los callbacks y, dentro de ellos, `e.target` o `e.currentTarget` en vez de `this`. Nada de `alert()`.
-> 5. Ábrela siempre con Live Server: con doble clic (`file://`) las cookies del ejercicio 6 no se guardan.
-> 6. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 7. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probarla con la consola abierta (F12).]
+En esta carpeta se encuentra un index.html que nos permite visualizar los ejercicios, una carpeta js con la funcionalidad y otra carpeta con las capturas de cada uno de los ejercicios. Para poder ejecutar la práctica, la abro en visual studio y le doy a Go Live.
 
 ## Capturas
 
 ### a) La página recién cargada
 
 <img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
+<img src="capturas/a2-pagina.png" alt="La página recién cargada con mi nombre en la navbar, segunda parte" width="600">
 
-[Qué se ve nada más cargar: tu nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.]
+En esta página se muestra mi nombre, seis cards con los ejercicios a realizar.
 
 ### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
 
 <img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
 
-[El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
 .onclick solo es capaz de guardar una propiedad, mientras que con addEventListener se añade un manejador a una lista, al crear varios, se añaden varios, es decir, va sumando.
 e.key dice que carácter es el que sale, por ejemplo a o A mientras que e.code indica qué tecla es la que se ha pulsado, en este ejemplo, la tecla a.
 e.preventDefault() cancela lo que el navegador iba a hacer por su cuenta, en este caso prevé que se trata de un carácter o una cifra y no se escribe en ese caso.
@@ -42,7 +32,6 @@ las ideas nuevas responden sin tener ningún manejador porque la acción de clic
 
 <img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
 
-[Los cinco campos, con al menos dos correctos y dos incorrectos, y el texto con los teléfonos ocultos. Por qué falla cada uno de los incorrectos, para qué sirven `^` y `$`, y qué pasa si quitas la `g` al ocultar los teléfonos.]
 Sobre ^ y $, sin ellos el test() busca dentro del texto y por ejemplo un número de telefono con algunas letras al principio y al final de un número de teléfono válido entraría como bueno cuando no debiera.
 Sobre la g, significa global, sin ella la búsqueda se pararía en la primera.
 
@@ -51,6 +40,9 @@ Sobre la g, significa global, sin ella la búsqueda se pararía en la primera.
 <img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
 [Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
+En este ejercicio guardo mi nombre con el tema oscuro y se almacenan gracias a mostrarPreferencias(), que lee las cookies al cargar la página.
+En document.cookie se ve nombre=Jorge%20Garc%C3%ADa%20Moreno y tema=oscuro, el nombre va codificado con encodeURIComponent().
+ y los atributos no aparecen (sí en F12 → Aplicación → Cookies). `max-age=2592000` hace que duren 30 días (va en segundos), `path=/` que se envíen en todo el sitio y `SameSite=Lax` que desde otra web solo viajen al seguir un enlace, lo que frena los ataques CSRF. Para borrarlas se escribe la misma cookie vacía con `max-age=0` y el mismo `path`.
 
 ## Reflexión
 
@@ -62,5 +54,5 @@ Sobre la g, significa global, sin ella la búsqueda se pararía en la primera.
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He utilizado Claude (opus 5.5) para realizar las prácticas, primero realizaba los ejercicios por mi cuenta siguiendo los apuntes del profesor y luego cuando me atrancaba consultaba por la solución y pedía que me la explicase para comprender lo que hacía. Después le pasaba el ejercicio para comprobar que habia recogido todo lo que me pedían.
 También le he pedido que me de las expresione regulares y que luego me la explique un poco para comprender cada parte de la misma para solucionar lo que pedía en el TODO.
