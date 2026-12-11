@@ -1,6 +1,6 @@
 # Tarea 9 · Laboratorio de eventos
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Jorge García Moreno · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
 > **Plantilla de la tarea 9.** Cómo usarla:
 >
@@ -27,6 +27,7 @@
 <img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
 
 [El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
+Pues porque .onclick solo es capaz de guardar una propiedad, mientras que con addEventListener se añade un manejador a una lista, al crear varios, se añaden varios, es decir, va sumando.
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 

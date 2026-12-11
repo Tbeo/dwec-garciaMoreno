@@ -1,5 +1,5 @@
 /*
-  Tarea 9 · DWEC · [Tu nombre y apellidos]
+  Tarea 9 · DWEC · Jorge García Moreno
   Laboratorio de eventos.
 
   Cómo usar esta plantilla:
@@ -40,15 +40,31 @@ function formaAtributo() {
   anotar1("atributo onclick", "mezcla HTML y JavaScript; solo se ve en código antiguo");
 }
 
-// TODO: forma 2. Selecciona #btnPropiedad y asígnale DOS veces la propiedad onclick, cada vez con una flecha
-//       que llame a anotar1() con un texto distinto: «primer manejador» y «segundo manejador».
-//       Pulsa el botón: ¿cuántas líneas salen? ¿Por qué?
+//la propiedad onclick solo guarda un manejador, no sirve para ambos
+const btnPropiedad = document.querySelector("#btnPropiedad");
+btnPropiedad.onclick = () => {
+  anotar1("primer manejador", "este es el texto del primero");
+}
+btnPropiedad.onclick = () => {
+  anotar1("segundo manejador", "este es el texto del segundo");
+}
 
 // TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
+const btnListener = document.querySelector("#btnListener");
+btnListener.addEventListener("click", () => {
+  anotar1("Utilizando addEventListener", "este es el texto del primero");
+});
+
+btnListener.addEventListener("click", () => {
+  anotar1("Utilizando addEventListener en el segundo", "este es el texto del segundo");
+});
 
 // TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
 //       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
 //       ¿Por qué e.currentTarget y no e.target? Pulsa justo en el icono y mira los dos en la consola.
+const btnUnaVez = document.querySelector("#btnUnaVez");
+btnUnaVez.addEventListener("")
+
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
