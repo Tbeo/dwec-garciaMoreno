@@ -39,15 +39,14 @@ Sobre la g, significa global, sin ella la búsqueda se pararía en la primera.
 
 <img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
-[Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
 En este ejercicio guardo mi nombre con el tema oscuro y se almacenan gracias a mostrarPreferencias(), que lee las cookies al cargar la página.
 En document.cookie se ve nombre=Jorge%20Garc%C3%ADa%20Moreno y tema=oscuro, el nombre va codificado con encodeURIComponent().
- y los atributos no aparecen (sí en F12 → Aplicación → Cookies). `max-age=2592000` hace que duren 30 días (va en segundos), `path=/` que se envíen en todo el sitio y `SameSite=Lax` que desde otra web solo viajen al seguir un enlace, lo que frena los ataques CSRF. Para borrarlas se escribe la misma cookie vacía con `max-age=0` y el mismo `path`.
+Los atributos no aparecen (sí en F12 - Aplicación - Cookies). max-age=2592000 hace que duren 30 días (va en segundos), path=/ que se envíen en todo el sitio y SameSite=Lax que desde otra web solo viajen al seguir un enlace, lo que frena los ataques CSRF. Para borrarlas se escribe la misma cookie vacía con max-age=0 y el mismo path.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato con una expresión regular en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
-
+El burbujeo hace que un clic suba desde el elemento pulsado por todos sus padres, y la delegación lo aprovecha, en vez de poner un manejador en cada li, pongo uno solo en la ul y con e.target.closest("li") sé cuál se ha pulsado. Así escribo menos código y funciona también con los elementos que se añaden después, como las ideas nuevas.
+Comprobar un formato con una expresión regular en el navegador ayuda al usuario, porque le avisa al momento, pero no basta ya que el JavaScript se puede desactivar o saltar con F12, así que el servidor tiene que comprobar siempre lo que le llega. En una cookie guardaría preferencias como el tema o el idioma, que además no necesitan consentimiento. Nunca guardaría una contraseña y un token de sesión solo si lo pone el servidor.
 ## Fuentes
 
 - [Título de la página](https://enlace-a-la-fuente)
