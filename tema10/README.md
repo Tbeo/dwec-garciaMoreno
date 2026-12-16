@@ -18,7 +18,7 @@
 
 <img src="capturas/a-modulos.png" alt="La cafetería con mi nombre y la consola con el error de crearBebida" width="600">
 
-[La página con tu nombre y la consola (F12) después de escribir `crearBebida("cafe")`. ¿Qué error sale y por qué, si la función existe en `bebidas.js`?]
+Sale un error del tipo "ReferenceError: crearBebida is not defined". Ese error sale porque ese archivo es un módulo y lo que declara se queda en su propio ámbito, es decir, la consola lo busca en el ámbito global y no la encuentra.
 
 ### b) Ejercicio 2: mi bebida y mi extra
 
