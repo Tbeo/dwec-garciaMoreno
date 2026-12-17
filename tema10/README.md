@@ -1,16 +1,8 @@
 # Tarea 10 · Cafetería con patrones
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Jorge García Moreno · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 10.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema10`.
-> 2. Casi todo viene hecho. Tu trabajo está donde pone `TODO`: en `index.html` y en los cuatro archivos de `js/`.
-> 3. Ábrela siempre con Live Server: con doble clic (`file://`) el navegador no carga los módulos.
-> 4. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 5. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se prueba.]
+En esta carpeta hay un index.html que proporciona la visualización de la práctica como cliente. Hay una carpeta js con la funcionalidad proporcionada y que he tenido que realizar para esta práctica y una carpeta con las capturas de ejemplos. Para ejecutarla: abrirla en vs code con Live Server.
 
 ## Capturas
 
@@ -18,13 +10,13 @@
 
 <img src="capturas/a-modulos.png" alt="La cafetería con mi nombre y la consola con el error de crearBebida" width="600">
 
-Sale un error del tipo "ReferenceError: crearBebida is not defined". Ese error sale porque ese archivo es un módulo y lo que declara se queda en su propio ámbito, es decir, la consola lo busca en el ámbito global y no la encuentra.
+Sale un error del tipo "ReferenceError: crearBebida is not defined". Ese error sale porque ese archivo (bebidas.js) es un módulo y lo que declara se queda en su propio ámbito, es decir, la consola lo busca en el ámbito global y no la encuentra.
 
 ### b) Ejercicio 2: mi bebida y mi extra
 
 <img src="capturas/b-especial.png" alt="La carta con mi bebida especial y mi extra, y un pedido con ellas" width="600">
 
-[La carta y un pedido con tu bebida especial, una de ellas con tu extra. ¿Cuánto cuesta tu bebida y por qué? ¿Cuánto cuesta con tu extra?]
+Mi bebida cuesta 1.5€, ya que lo he calculado pensando en las letras de mi nombre "Jorge" y como son 5 pues le sumo 50 céntimos (1 + 0.5). Con el extra que tengo (caramelo y menta) le sumo el máximo que me han dicho que puedo poner: otros 50 céntimos (+ 0.5), sumando en total: 2 €.
 
 ### c) Ejercicio 3: el pedido avisa
 
@@ -34,4 +26,4 @@ Sale un error del tipo "ReferenceError: crearBebida is not defined". Ese error s
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He utilizado Claude (opus 5.5) para realizar las prácticas, primero realizaba los ejercicios por mi cuenta siguiendo los apuntes del profesor y los TODO del tema y luego realmente solo le he pedido que me explicase de qué se trata el tema. Después le pasaba el ejercicio para comprobar que habia recogido todo lo que me pedían.

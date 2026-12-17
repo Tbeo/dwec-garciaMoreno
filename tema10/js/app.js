@@ -1,5 +1,5 @@
 /*
-  Tarea 10 · DWEC · [Tu nombre y apellidos]
+  Tarea 10 · DWEC · Jorge Garcia Moreno
   Cafetería con patrones.
 
   app.js es el CONTROLADOR: escucha a la página y le pide cosas al modelo (el pedido).
@@ -15,8 +15,6 @@
 // Ejercicio 1 · Módulos: lo que usa el controlador
 // ============================================================
 
-// TODO: en index.html, cambia el <script> por un módulo: type="module" (y quita defer).
-// TODO: importa aquí lo que usa este archivo, una línea por módulo. Quita las // y ya está:
 import { crearBebida, anadirExtra } from "./bebidas.js";
 import { Pedido } from "./pedido.js";
 import { pintarPedido, pintarContador, anotar } from "./vista.js";
