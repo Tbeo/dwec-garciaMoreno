@@ -4,7 +4,7 @@
 
   Las clases no se exportan: fuera de este módulo nadie hace new Cafe().
   Quien quiera una bebida se la pide a la fábrica, crearBebida("cafe").
-  Escribe tu código donde pone TODO y, cuando termines, borra el TODO.
+
 */
 
 // ============================================================

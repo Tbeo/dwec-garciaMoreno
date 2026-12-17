@@ -22,8 +22,9 @@ Mi bebida cuesta 1.5€, ya que lo he calculado pensando en las letras de mi nom
 
 <img src="capturas/c-firma.png" alt="El pedido después de quitar una bebida, con mi firma y el registro" width="600">
 
-[El pedido después de quitar una bebida con su ×. ¿Qué observadores se han enterado y qué ha cambiado cada uno?]
+Cuando lo quito, los 4 observadores se enteran y cambian, pintarPedido antes tenía 6,90 € y luego 4,80 €, pasando de 4 a 3 líneas cuando le ha quitado el chocolate con leche, pintarContador cambia de manera que tenía 4 bebidas y le quito una, anotar añade el texto para escribir lo que va ocurriendo y el firmar cambia tambien poniendo "te atiende jorge " pero de 4 a 3 bebidas. Por lo que cambian los 4 observadores al quitar una bebida.
+Ninguno lo llama app.js, directamente se enteran porque están suscritos al pedido.
 
 ## Uso de IA
 
-He utilizado Claude (opus 5.5) para realizar las prácticas, primero realizaba los ejercicios por mi cuenta siguiendo los apuntes del profesor y los TODO del tema y luego realmente solo le he pedido que me explicase de qué se trata el tema. Después le pasaba el ejercicio para comprobar que habia recogido todo lo que me pedían.
+He utilizado Claude (opus 5.5) para realizar las prácticas, primero realizaba los ejercicios por mi cuenta siguiendo los apuntes del profesor y los TODO del tema y luego realmente solo le he pedido que me explicase de qué se trata el tema. Después le pasaba los ejercicios para comprobar que habia recogido todo lo que me pedían.
