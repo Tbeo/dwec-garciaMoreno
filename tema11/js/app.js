@@ -57,7 +57,7 @@ $(function () {
   pintarAvisos();
   $("#marcarLeidos").on("click", marcarTodosLeidos);   // así se engancha un evento con jQuery
 
-
+};
   // ----------------------------------------------------------
   // Bloque 2 · Eventos  (ejercicio 2)
   // ----------------------------------------------------------
@@ -66,6 +66,13 @@ $(function () {
   //   - el botón pulsado, active; sus hermanos, sin active: .siblings()
   //   - un console.log con el texto del botón
 
+  $(".tamano").on("click", function(){ 
+    $("#lista").removeClass("small fs-5").addClass($(this).data("clase"));
+    $(this).addClass("active").siblings().removeClass("active");
+    console.log("Tamaño:", $(this).text());
+  });
+
+  
   // TODO: on("input") en #buscar:
   //   - el texto con $(this).val(), sin espacios y en minúsculas
   //   - recorre los .aviso con .each() y muestra u oculta cada uno con .toggle(true/false),
