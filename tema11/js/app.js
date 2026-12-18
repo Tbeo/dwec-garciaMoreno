@@ -9,6 +9,7 @@ let avisos = [...AVISOS];   // una copia: los datos de partida no se tocan
 // ============================================================
 // Bloque 0 · Pintar los avisos (MODELO: viene hecho)
 // ============================================================
+
 // Compáralo con el bloque 0 de vanilla.js: es lo mismo, con menos de la mitad de líneas.
 
 // Crea el <article> de un aviso y lo devuelve como objeto jQuery (no lo mete en la página)
@@ -35,14 +36,17 @@ function pintarAvisos() {
 
 // El número de avisos en la etiqueta y el mensaje «No hay avisos» si no queda ninguno
 function actualizarContador() {
-  // TODO: cuenta los .aviso con .length y escríbelo en #total con .text()
-  // TODO: #sinAvisos lleva d-none si hay avisos: .toggleClass("d-none", condición)
+  const total = $(".aviso").length;
+  $("#total").text(total);
+  $("#sinAvisos").toggleClass("d-none", total > 0);
 }
 
 // Todos los avisos, más claros
 function marcarTodosLeidos() {
   // TODO: la clase opacity-50 a todos los .aviso, en una línea y sin forEach
   // TODO: un console.log con cuántos avisos se han marcado
+  const total = $(".aviso").addClass("opacity-50");
+  console.log("Número de avisos marcados: ", total.length);
 }
 
 

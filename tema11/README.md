@@ -1,6 +1,6 @@
 # Tarea 11 · Escribe menos: de JavaScript a jQuery
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Jorge García Moreno · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
 > **Plantilla de la tarea 11.** Cómo usarla:
 >
@@ -38,7 +38,9 @@
 
 <img src="capturas/b-consola.png" alt="La consola con jQuery.fn.jquery, $('.aviso') y document.querySelectorAll('.aviso')" width="600">
 
-[Con la consola abierta (F12) en `index.html`, escribe `jQuery.fn.jquery`, `$(".aviso")` y `document.querySelectorAll(".aviso")`. ¿Qué versión carga la página? ¿Qué devuelve cada selección y en qué se diferencian?]
+`jQuery.fn.jquery` devuelve: 3.8.0, que es la versión que carga desde el CDN.
+Los elementos son 5, los mismos avisos en ámbos casos. La diferencia radica en que: `document.querySelectorAll(".aviso")` devuelve una NodeList con 5 elementos mientras que `$(".aviso")` devuelve un objeto jQuery con los 5 avisos, de esta manera también tiene métodos como addClass() o text().
+
 
 ### c) Ejercicio 2: eventos
 
